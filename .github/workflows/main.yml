@@ -16,4 +16,5 @@ jobs:
     - name: Run clang-format
       run: |
         clang-format --version
-        find /usr -name clang-format
+        /usr/lib/llvm-22/bin/clang-format --version
+        whereis clang-format
