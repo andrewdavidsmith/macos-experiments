@@ -4,18 +4,16 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  clang-format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Install dependencies
-        run: sudo apt-get install -y libcurl4-gnutls-dev libdeflate-dev liblzma-dev zlib1g-dev libbz2-dev
-      - name: Build htslib
-        run: |
-          git clone --recursive https://github.com/samtools/htslib.git && \
-          cd htslib && \
-          make -j4 && \
-          sudo make install
-      - name: Use the tool
-        run:
-          sudo find / -name libhts.a
+    - name: Checkout repository
+      uses: actions/checkout@v7
+    - name: Install clang-format
+      run: |
+        sudo apt-get update
+        sudo apt-get install clang-format
+    - name: Run clang-format
+      run: |
+        clang-format --version
+        find /usr -name clang-format
