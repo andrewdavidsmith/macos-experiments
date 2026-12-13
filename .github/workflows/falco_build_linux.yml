@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 env:
-  CONTAINER: andrewdavidsmith/transferase-build
+  CONTAINER: andrewdavidsmith/transferase-build-3
 
 jobs:
   linux-releases:
