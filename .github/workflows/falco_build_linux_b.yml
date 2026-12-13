@@ -21,6 +21,8 @@ jobs:
         env:
           SCRIPT: |
             cd /workspace
+            git clone https://github.com/andrewdavidsmith/transferase.git && \
+            cd transferase && \
             cmake -B build \
             -DCMAKE_VERBOSE_MAKEFILE=on \
             -DCMAKE_CXX_COMPILER=g++ \
