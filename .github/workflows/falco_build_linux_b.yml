@@ -1,0 +1,35 @@
+name: Package (Linux)
+
+on:
+  workflow_dispatch:
+
+env:
+  CONTAINER: andrewdavidsmith/transferase-build-3
+
+jobs:
+  linux-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start docker container
+        # Pull the container, run it in detached mode, mount the workspace
+        run: |
+          docker pull $CONTAINER
+          docker run --name build-container \
+          -d -v ${{ github.workspace }}:/workspace $CONTAINER tail -f /dev/null
+      - uses: actions/checkout@v7
+      - name: Configure and build
+        env:
+          SCRIPT: |
+            cmake -B build \
+            -DCMAKE_VERBOSE_MAKEFILE=on \
+            -DCMAKE_CXX_COMPILER=g++ \
+            -DUSE_MBEDTLS=on \
+            -DUSE_XTERM=on \
+            -DPACKAGE=on \
+            -DCMAKE_BUILD_TYPE=Release
+            cmake --build build -j4
+            cpack -B build --config build/CPackConfig.cmake
+            ls -ltrh .
+            ls -ltrh build
+        run: |
+          docker exec build-container bash -c "$SCRIPT"
